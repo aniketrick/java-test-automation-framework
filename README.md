@@ -16,6 +16,22 @@ Automated tests in Java for the [Restful Booker](https://restful-booker.herokuap
 | `BookingLifecycleTest` | Log in, update and delete a booking, and confirm an update without a token is refused (403) |
 | `LoginTest` (UI) | Valid login shows products, locked-out user sees an error, adding an item updates the cart |
 
+## Performance test (k6)
+
+`performance/booking-load-test.js` ramps up to 5 virtual users for 40 seconds. Each user lists bookings, then reads one real booking picked at random from that list.
+
+| Measure | Threshold | Latest local result |
+|---|---|---|
+| Failed requests | under 1% | 0% (0 of 244) |
+| 95th percentile response time | under 2 seconds | 200 ms |
+| Median response time | none | 139 ms |
+
+The load is kept small on purpose, because Restful Booker is a shared public practice API.
+
+**Lesson learned:** my first run failed with 11% errors. The API was healthy, but the test read a fixed booking (ID 1) that other people kept deleting, so k6 counted the 404s as failures. Picking real IDs from the live list fixed it and made the test more realistic.
+
+Run it with `k6 run performance/booking-load-test.js`.
+
 ## How it's built
 
 - **Java 21, JUnit 5, REST Assured, Maven**
