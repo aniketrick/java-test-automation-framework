@@ -1,4 +1,4 @@
-# java-test-automation-framework![API tests](https://github.com/aniketrick/java-test-automation-framework/actions/workflows/api-tests.yml/badge.svg)
+![Tests](https://github.com/aniketrick/java-test-automation-framework/actions/workflows/tests.yml/badge.svg)
 
 # Java Test Automation Framework
 
