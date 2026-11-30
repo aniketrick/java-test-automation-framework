@@ -1,5 +1,7 @@
 ![Tests](https://github.com/aniketrick/java-test-automation-framework/actions/workflows/tests.yml/badge.svg)
 
+**Latest test report:** https://aniketrick.github.io/java-test-automation-framework/
+
 # Java Test Automation Framework
 
 Automated tests in Java for the [Restful Booker](https://restful-booker.herokuapp.com) practice API, run on every push with GitHub Actions. I'm building this up step by step: API tests first, then Selenium UI tests, then performance and accessibility checks.
