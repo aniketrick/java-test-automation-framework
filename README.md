@@ -15,6 +15,7 @@ Automated tests in Java for the [Restful Booker](https://restful-booker.herokuap
 | `CreateBookingTest` | A new booking is saved with exactly the details sent |
 | `BookingLifecycleTest` | Log in, update and delete a booking, and confirm an update without a token is refused (403) |
 | `LoginTest` (UI) | Valid login shows products, locked-out user sees an error, adding an item updates the cart |
+| `AccessibilityTest` (UI) | Login and products pages pass axe-core checks for WCAG 2.2 AA, and the test confirms axe actually ran checks so it can't pass on a blank page |
 
 ## Performance test (k6)
 
@@ -47,7 +48,3 @@ Run it with `k6 run performance/booking-load-test.js`.
 mvn test
 ```
 
-## Coming next
-
-- Allure test reports
-- A small load test (k6) and an accessibility check (axe)
